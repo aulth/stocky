@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "Stocky - Stock Rewards Platform",
+    "description": "API collection for Stocky stock rewards platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reward",
+      "item": [
+        {
+          "name": "Create Reward",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"stock_symbol\": \"RELIANCE\",\n  \"quantity\": 10.5,\n  \"rewarded_at\": \"2025-12-19T10:00:00Z\",\n  \"idempotency_key\": \"reward-001-unique-key\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/reward",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["reward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Reward - TCS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"stock_symbol\": \"TCS\",\n  \"quantity\": 5.0,\n  \"rewarded_at\": \"2025-12-19T11:30:00Z\",\n  \"idempotency_key\": \"reward-002-unique-key\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/reward",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["reward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Reward - INFOSYS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"stock_symbol\": \"INFOSYS\",\n  \"quantity\": 15.25,\n  \"rewarded_at\": \"2025-12-19T09:00:00Z\",\n  \"idempotency_key\": \"reward-003-unique-key\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/reward",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["reward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test Duplicate Detection (Same Key)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"stock_symbol\": \"RELIANCE\",\n  \"quantity\": 10.5,\n  \"rewarded_at\": \"2025-12-19T10:00:00Z\",\n  \"idempotency_key\": \"reward-001-unique-key\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/reward",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["reward"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Today Stocks",
+      "item": [
+        {
+          "name": "Get Today's Stock Rewards - User 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/today-stocks/550e8400-e29b-41d4-a716-446655440000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["today-stocks", "550e8400-e29b-41d4-a716-446655440000"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Today's Stock Rewards - User 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/today-stocks/550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["today-stocks", "550e8400-e29b-41d4-a716-446655440001"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Historical INR",
+      "item": [
+        {
+          "name": "Get Historical INR Valuations - User 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/historical-inr/550e8400-e29b-41d4-a716-446655440000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["historical-inr", "550e8400-e29b-41d4-a716-446655440000"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Historical INR Valuations - User 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/historical-inr/550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["historical-inr", "550e8400-e29b-41d4-a716-446655440001"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get Stats - User 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/stats/550e8400-e29b-41d4-a716-446655440000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["stats", "550e8400-e29b-41d4-a716-446655440000"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stats - User 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/stats/550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["stats", "550e8400-e29b-41d4-a716-446655440001"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "item": [
+        {
+          "name": "Get Portfolio - User 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/portfolio/550e8400-e29b-41d4-a716-446655440000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["portfolio", "550e8400-e29b-41d4-a716-446655440000"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Portfolio - User 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/portfolio/550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["portfolio", "550e8400-e29b-41d4-a716-446655440001"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
